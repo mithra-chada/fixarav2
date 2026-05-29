@@ -15,7 +15,7 @@ export default function CategoriesPage() {
   const headlineWords = "Every skill your floor needs.".split(" ")
 
   return (
-    <div className="w-full text-white bg-[#030303]" style={F.body}>
+    <div className="w-full text-white bg-[#030303] pt-16" style={F.body}>
       {/* Sub Nav */}
       <SubNav title="Categories" />
 

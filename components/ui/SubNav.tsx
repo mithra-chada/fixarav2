@@ -11,7 +11,7 @@ interface SubNavProps {
 export function SubNav({ title, ctaLabel = "Join Waitlist", ctaHref = "/#waitlist" }: SubNavProps) {
   return (
     <div
-      className="sticky top-[84px] z-40 w-full h-[52px] px-6 md:px-16 flex items-center justify-between"
+      className="sticky top-[64px] z-40 w-full h-[52px] px-6 md:px-16 flex items-center justify-between"
       style={{
         background: 'rgba(17,17,17,0.85)',
         backdropFilter: 'blur(24px) saturate(200%)',

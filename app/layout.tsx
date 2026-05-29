@@ -36,8 +36,9 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${spaceGrotesk.variable} ${ibmPlexMono.variable} ${inter.variable} h-full antialiased dark`}
+      suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col bg-black">
+      <body className="min-h-full flex flex-col bg-black" suppressHydrationWarning>
         <NavBar />
         <main className="flex-1 w-full bg-[#030303]">
           {children}

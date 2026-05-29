@@ -95,7 +95,7 @@ export default function HowItWorks() {
   ]
 
   return (
-    <div className="w-full text-white bg-[#030303]" style={F.body}>
+    <div className="w-full text-white bg-[#030303] pt-16" style={F.body}>
       {/* Shared Nav Bar is in App Layout */}
       
       {/* Sub Nav */}

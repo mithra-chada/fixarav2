@@ -1,5 +1,6 @@
 'use client'
 
+import { useState, useEffect } from "react"
 import Link from "next/link"
 
 const F = {
@@ -9,16 +10,38 @@ const F = {
 }
 
 export function NavBar() {
+  const [isScrolled, setIsScrolled] = useState(false)
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY > 10) {
+        setIsScrolled(true)
+      } else {
+        setIsScrolled(false)
+      }
+    }
+
+    // Run once on mount
+    handleScroll()
+
+    window.addEventListener("scroll", handleScroll)
+    return () => window.removeEventListener("scroll", handleScroll)
+  }, [])
+
   return (
-    <div className="fixed top-5 inset-x-0 max-w-2xl mx-auto z-50 px-4">
-      <nav
-        className="relative flex items-center justify-between gap-6 rounded-full border border-white/8 bg-[#111]/80 backdrop-blur-xl px-6 py-3 shadow-xl shadow-black/40"
-      >
+    <header
+      className={`fixed top-0 inset-x-0 w-full z-50 transition-all duration-300 ${
+        isScrolled
+          ? "bg-[#030303]/85 backdrop-blur-md border-b border-white/[0.08] shadow-lg shadow-black/20"
+          : "bg-transparent border-b border-transparent"
+      }`}
+    >
+      <div className="max-w-6xl mx-auto px-6 md:px-16 h-16 flex items-center justify-between gap-6">
         <Link href="/" className="text-[13px] font-bold tracking-widest uppercase text-white select-none" style={F.heading}>
           Fixara
         </Link>
 
-        {/* Central Categories Navigation Links with increased spacing */}
+        {/* Central Categories Navigation Links */}
         <div className="flex items-center gap-8 sm:gap-10 md:gap-12 justify-center">
           <Link
             href="/how-it-works"
@@ -50,8 +73,8 @@ export function NavBar() {
         >
           Join Waitlist
         </Link>
-      </nav>
-    </div>
+      </div>
+    </header>
   )
 }
 

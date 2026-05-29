@@ -105,7 +105,7 @@ export default function Contact() {
   const heroWords = "Let's talk.".split(" ")
 
   return (
-    <div className="w-full text-white bg-[#030303] overflow-x-hidden" style={F.body}>
+    <div className="w-full text-white bg-[#030303] overflow-x-hidden pt-16" style={F.body}>
       {/* Sub Nav */}
       <SubNav title="Contact" ctaLabel="" />
 
