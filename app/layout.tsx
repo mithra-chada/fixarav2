@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Space_Grotesk, IBM_Plex_Mono, Inter } from "next/font/google";
 import "./globals.css";
+import { NavBar } from "@/components/ui/NavBar";
+import { Footer } from "@/components/ui/Footer";
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
@@ -20,9 +22,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "GQICS — General Quantum Implementing Continuum Systems",
+  title: "Fixara — Industrial expertise, dispatched.",
   description:
-    "GQICS — General Quantum Implementing Continuum Systems. Pioneering the future of quantum-integrated technology.",
+    "Fixara connects MSME manufacturers with verified skilled technicians for machine repair and servicing — dispatched to your shop floor within hours.",
 };
 
 export default function RootLayout({
@@ -35,7 +37,13 @@ export default function RootLayout({
       lang="en"
       className={`${spaceGrotesk.variable} ${ibmPlexMono.variable} ${inter.variable} h-full antialiased dark`}
     >
-      <body className="min-h-full flex flex-col bg-black">{children}</body>
+      <body className="min-h-full flex flex-col bg-black">
+        <NavBar />
+        <main className="flex-1 w-full bg-[#030303]">
+          {children}
+        </main>
+        <Footer />
+      </body>
     </html>
   );
 }
